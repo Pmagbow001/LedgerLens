@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Payment Details</h2>
+
+    <p><strong>Invoice:</strong> {{ invoice.number }}</p>
+    <p><strong>Supplier:</strong> {{ invoice.supplier }}</p>
+    <p><strong>Amount:</strong> {{ invoice.currency }} {{ payment.amount }}</p>
+    <p><strong>Payment Date:</strong> {{ payment.paid_on }}</p>
+    <p><strong>Reference:</strong> {{ payment.reference or "None" }}</p>
+    <p><strong>Status:</strong>
+        {{ "Reversed" if payment.is_reversed else "Active" }}
+    </p>
+
+    {% if not payment.is_reversed %}
+        <a href="/payments/{{ payment.id }}/edit">Edit Payment</a>
+
+        <form action="/payments/{{ payment.id }}/reverse" method="post">
+            <label>Reason for reversal</label>
+            <input type="text" name="reason" required>
+            <button type="submit">Reverse Payment</button>
+        </form>
+    {% endif %}
+
+    <h3>Correction History</h3>
+
+    {% for audit in audits %}
+        <div>
+            <p><strong>Action:</strong> {{ audit.action }}</p>
+            <p><strong>Previous amount:</strong> {{ audit.old_amount }}</p>
+            <p><strong>New amount:</strong> {{ audit.new_amount }}</p>
+            <p><strong>Reason:</strong> {{ audit.reason }}</p>
+            <p><strong>Date:</strong> {{ audit.created_at }}</p>
+        </div>
+    {% else %}
+        <p>No corrections have been made.</p>
+    {% endfor %}
+
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+{% endblock %}

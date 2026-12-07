@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Edit Payment</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/payments/{{ payment.id }}/edit" method="post">
+        <label>Payment Amount</label>
+        <input
+            type="number"
+            name="amount"
+            step="0.01"
+            min="0.01"
+            value="{{ payment.amount }}"
+            required
+        >
+
+        <label>Payment Date</label>
+        <input
+            type="date"
+            name="paid_on"
+            value="{{ payment.paid_on }}"
+            required
+        >
+
+        <label>Payment Reference</label>
+        <input
+            type="text"
+            name="reference"
+            value="{{ payment.reference or '' }}"
+        >
+
+        <label>Reason for Correction</label>
+        <input
+            type="text"
+            name="reason"
+            placeholder="Explain why you are correcting this payment"
+            required
+        >
+
+        <button type="submit">Save Correction</button>
+    </form>
+
+    <a href="/payments/{{ payment.id }}">Cancel</a>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | LedgerLens AI{% endblock %}
+{% block content %}
+<p class="tag">YOUR FINANCIAL WORKSPACE</p>
+<h1>Hello, {{ user.name }}.</h1>
+<p class="muted">{{ invoice_count }} invoice(s) in {{ user.organization_id and "your workspace" }}.</p>
+<div class="actions"><a class="button" href="/invoices/new">+ Add invoice</a><a class="button secondary"
+    href="/payments/new">Record payment</a></div>
+<section class="panel">
+  <h2>Invoice summary</h2>
+
+
+  <section class="panel">
+    <h2>Payment Records</h2>
+
+    {% if payments %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Payment Record</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment, invoice_number, payment_number in payments %}
+          <tr>
+            <td>{{ invoice_number }}</td>
+            <td>Payment {{ payment_number }}</td>
+            <td>{{ payment.amount }}</td>
+            <td>{{ payment.paid_on }}</td>
+            <td>
+              {{ "Reversed" if payment.is_reversed else "Active" }}
+            </td>
+            <td>
+              <a href="/payments/{{ payment.id }}">View</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">No payments recorded yet.</p>
+    {% endif %}
+  </section>
+
+  {% if invoices %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Supplier</th>
+          <th>Due</th>
+          <th>Total</th>
+          <th>Paid</th>
+          <th>Balance</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in invoices %}
+        <tr>
+          <td>{{ row.invoice.number }}</td>
+          <td>{{ row.invoice.supplier }}</td>
+          <td>{{ row.invoice.due_date }}</td>
+          <td>{{ row.invoice.currency }} {{ row.invoice.amount }}</td>
+          <td>{{ row.invoice.currency }} {{ row.paid }}</td>
+          <td>{{ row.invoice.currency }} {{ row.balance }}</td>
+          <td><span class="status">{{ row.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="muted">No invoices yet. Add your first invoice to get started.</p>{% endif %}
+</section>
+{% endblock %}
