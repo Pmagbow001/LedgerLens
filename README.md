@@ -1,6 +1,6 @@
 # LedgerLens AI — simple MVP
 
-A beginner-friendly first version of LedgerLens AI using Python, FastAPI, PostgreSQL, HTML and CSS. The pages are rendered by FastAPI with Jinja templates, so there is no frontend JavaScript.
+A beginner-friendly first version of LedgerLens AI using Python, FastAPI, PostgreSQL, HTML and CSS. The pages are rendered by FastAPI with Jinja templates.
 
 ## Included
 - Register and sign in
