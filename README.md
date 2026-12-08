@@ -11,7 +11,7 @@ A beginner-friendly first version of LedgerLens AI using Python, FastAPI, Postgr
 - Keep totals in their original currency
 
 ## Not included yet
-AI document reading, statement uploads, bank connections, accounting-firm client management, audit history, reports and production security. We will add these in later milestones.
+AI document reading, statement uploads, bank connections, accounting-firm client management, reports and production security. This will add these in later milestones.
 
 ## Setup (Windows / VS Code)
 
