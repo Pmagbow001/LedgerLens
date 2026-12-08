@@ -57,4 +57,4 @@ Health check: http://127.0.0.1:8000/health
 
 ## Notes
 
-This is a local learning MVP, not ready for real customer financial data. Before production, we need database migrations, CSRF protection, stricter validation and permissions, secure cookie settings, backups, monitoring and a security review. Do not upload `.env` or real financial records to GitHub.
+This is a local learning MVP, not ready for real customer financial data. Before production, I need database migrations, CSRF protection, stricter validation and permissions, secure cookie settings, backups, monitoring and a security review. 
